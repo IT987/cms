@@ -1,0 +1,190 @@
+@charset "UTF-8";
+
+/* =========================
+   GLOBAL
+========================= */
+
+body {
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card {
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.btn {
+    transition: all 0.2s ease;
+}
+
+.form-text {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar-logo {
+    height: 55px; /* logo ostaje nepromenjen */
+}
+
+/* Top bar light mode */
+.top-bar {
+    background-color: #f8f9fa;
+    color: #000; /* tekst u top bar-u ostaje crn */
+}
+
+/* Main navbar light mode */
+.cms-navbar {
+    background: linear-gradient(90deg, #00285c, #003b8a);
+}
+
+/* Nav linkovi i natpisi - uvek bele boje */
+.cms-navbar .nav-link,
+.cms-navbar .navbar-brand {
+    color: #fff !important;
+}
+
+/* Nav link hover */
+.cms-navbar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Dropdown notification */
+.notification-dropdown {
+    min-width: 300px;
+    max-height: 300px;
+    overflow: auto;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark-mode {
+    background-color: #121212 !important;
+    color: #e5e5e5;
+}
+
+/* Ostali linkovi */
+body.dark-mode a {
+    color: #ffffff !important;
+}
+
+/* Top bar dark mode */
+body.dark-mode .top-bar {
+    background-color: #1a1a1a !important;
+    color: #fff;
+}
+
+/* Navbar dark mode */
+body.dark-mode .cms-navbar {
+    background-color: #111 !important;
+}
+
+/* Buttons */
+body.dark-mode .btn-primary {
+    background-color: #0066cc;
+    border-color: #005bb5;
+}
+
+body.dark-mode .btn-outline-secondary {
+    color: #fff !important;
+    border-color: #666 !important;
+}
+
+body.dark-mode .btn-outline-secondary:hover {
+    background: #2a2a2a !important;
+}
+
+/* Logout button light mode */
+body:not(.dark-mode) .btn-outline-secondary {
+    color: #000;
+    border-color: #ccc;
+}
+
+/* Badges */
+body.dark-mode .badge {
+    opacity: 0.85;
+}
+
+/* Forms */
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background-color: #1e1e1e;
+    color: #fff;
+    border: 1px solid #333;
+}
+
+body.dark-mode .form-control::placeholder {
+    color: #aaa;
+}
+
+body.dark-mode .form-text {
+    color: #aaa;
+}
+
+/* Tables */
+body.dark-mode .table {
+    color: #e5e5e5;
+}
+
+body.dark-mode .table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+body.dark-mode .table-hover tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Table headers */
+table thead th {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+/* =========================
+   AUTH PAGES
+========================= */
+
+.auth-page {
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-bg {
+    position: fixed;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    filter: blur(8px);
+    z-index: -1;
+}
+
+.login-card {
+    max-width: 420px;
+    width: 100%;
+    z-index: 1;
+}
+
+/* =========================
+   ADMIN PAGES
+========================= */
+
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.admin-search-input {
+    max-width: 300px;
+}
+
+.alert {
+    transition: opacity 0.5s ease;
+}

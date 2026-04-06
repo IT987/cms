@@ -6,92 +6,8 @@
     <meta charset="UTF-8">
     <title>Approval Dashboard</title>
 
-    <!-- BOOTSTRAP ONLY -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-
-/* =========================
-   BASE
-========================= */
-
-body {
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-/* =========================
-   DARK MODE
-========================= */
-
-body.dark-mode {
-    background-color: #121212 !important;
-    color: #e5e5e5;
-}
-
-/* TOPBAR / NAVBAR */
-body.dark-mode .topbar,
-body.dark-mode .navbar,
-body.dark-mode .main-navbar {
-    background-color: #1a1a1a !important;
-}
-
-/* FORCE TEXT VISIBILITY */
-body.dark-mode .topbar *,
-body.dark-mode .navbar *,
-body.dark-mode .main-navbar * {
-    color: #ffffff !important;
-}
-
-/* LINKS */
-body.dark-mode a {
-    color: #ffffff !important;
-}
-
-/* BUTTONS */
-body.dark-mode .btn-outline-secondary {
-    color: #fff !important;
-    border-color: #777 !important;
-}
-
-body.dark-mode .btn-outline-secondary:hover {
-    background-color: #2a2a2a !important;
-}
-
-/* FORMS */
-body.dark-mode .form-control,
-body.dark-mode .form-select {
-    background-color: #1e1e1e;
-    color: #fff;
-    border: 1px solid #333;
-}
-
-body.dark-mode .form-control::placeholder {
-    color: #aaa;
-}
-
-/* TABLE */
-body.dark-mode .table {
-    color: #e5e5e5;
-}
-
-body.dark-mode .table-striped > tbody > tr:nth-of-type(odd) {
-    background-color: rgba(255,255,255,0.04);
-}
-
-body.dark-mode .table-hover tbody tr:hover {
-    background-color: rgba(255,255,255,0.08);
-}
-
-/* HEADERS */
-table thead th {
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    letter-spacing: 0.5px;
-    font-weight: 700;
-}
-
-    </style>
-
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 
 <body>
@@ -99,12 +15,12 @@ table thead th {
 <!-- NAVBAR -->
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 
-<div class="container-fluid mt-2">
+<div class="container-fluid mt-3">
 
     <!-- FILTER BAR -->
-    <div class="d-flex justify-content-between align-items-center mb-2">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
 
-        <div class="d-flex gap-2">
+        <div class="d-flex flex-column flex-md-row gap-2">
 
             <input id="searchInput"
                    type="text"
@@ -132,7 +48,7 @@ table thead th {
 
         <!-- DARK MODE BUTTON -->
         <button id="darkModeToggle"
-                class="btn btn-outline-secondary btn-sm">
+                class="btn btn-outline-secondary btn-sm align-self-start align-self-md-auto">
             🌙 Dark Mode
         </button>
 
@@ -141,7 +57,7 @@ table thead th {
     <!-- TABLE -->
     <div class="table-responsive">
 
-        <table class="table table-striped table-hover table-sm">
+        <table class="table table-striped table-hover table-sm align-middle">
 
             <thead class="table-dark">
             <tr>
@@ -155,7 +71,7 @@ table thead th {
             </tr>
             </thead>
 
-            <tbody>
+            <tbody id="dashboardTableBody">
 
             <tr th:each="req : ${requests}">
 
@@ -177,12 +93,16 @@ table thead th {
 
                 <td th:text="${req.createdBy != null ? req.createdBy.firstName + ' ' + req.createdBy.lastName : 'Unknown'}"></td>
 
-                <td>
+                <td class="d-flex flex-wrap gap-1">
                     <a th:href="@{'/requests/view/' + ${req.id}}"
-                       class="btn btn-sm btn-info">View</a>
+                       class="btn btn-sm btn-info">
+                        View
+                    </a>
 
                     <a th:href="@{'/requests/open/' + ${req.id}}"
-                       class="btn btn-sm btn-secondary">Message</a>
+                       class="btn btn-sm btn-secondary">
+                        Message
+                    </a>
                 </td>
 
             </tr>
@@ -194,58 +114,8 @@ table thead th {
     </div>
 </div>
 
-<!-- =========================
-     SINGLE JS SYSTEM ONLY
-========================= -->
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const toggle = document.getElementById("darkModeToggle");
-
-    function setMode(isDark) {
-        document.body.classList.toggle("dark-mode", isDark);
-        localStorage.setItem("darkMode", isDark ? "true" : "false");
-        toggle.textContent = isDark ? "☀ Light Mode" : "🌙 Dark Mode";
-    }
-
-    const saved = localStorage.getItem("darkMode") === "true";
-    setMode(saved);
-
-    toggle?.addEventListener("click", function () {
-        const isDark = document.body.classList.contains("dark-mode");
-        setMode(!isDark);
-    });
-
-    // SIMPLE FILTER (NO EXTERNAL JS)
-    const rows = document.querySelectorAll("tbody tr");
-
-    const search = document.getElementById("searchInput");
-    const status = document.getElementById("statusFilter");
-    const role = document.getElementById("roleFilter");
-
-    function filter() {
-        const s = search.value.toLowerCase();
-        const st = status.value.toLowerCase();
-        const r = role.value.toLowerCase();
-
-        rows.forEach(row => {
-            const text = row.innerText.toLowerCase();
-
-            row.style.display =
-                text.includes(s) &&
-                (!st || text.includes(st)) &&
-                (!r || text.includes(r))
-                ? "" : "none";
-        });
-    }
-
-    search?.addEventListener("input", filter);
-    status?.addEventListener("change", filter);
-    role?.addEventListener("change", filter);
-
-});
-</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/scripts.js}"></script>
 
 </body>
 </html>

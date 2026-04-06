@@ -1,18 +1,17 @@
-<nav th:fragment="navbar"
-     class="sticky-top shadow-sm main-navbar">
+<nav th:fragment="navbar" class="sticky-top shadow-sm">
 
     <!-- TOP BAR -->
-    <div class="container-fluid top-bar py-2 d-flex justify-content-between align-items-center px-4 border-bottom">
+    <div class="container-fluid py-2 d-flex justify-content-between align-items-center px-4 border-bottom top-bar">
 
         <div class="d-flex align-items-center gap-2">
-            <img th:src="@{/images/mplus.png}" alt="Logo" style="height: 55px;" />
+            <img th:src="@{/images/mplus.png}" alt="Logo" class="navbar-logo"/>
         </div>
 
         <div class="d-flex align-items-center gap-2">
 
             <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-2">
 
-                <span class="small">
+                <span class="small mb-0">
                     Welcome,
                     <strong th:text="${#authentication.name}"></strong>
                 </span>
@@ -23,7 +22,7 @@
                     Logout
                 </a>
 
-                <form id="logout-form" th:action="@{/logout}" method="post" style="display: none;">
+                <form id="logout-form" th:action="@{/logout}" method="post" class="d-none">
                     <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
                 </form>
 
@@ -39,7 +38,7 @@
     </div>
 
     <!-- MAIN NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+    <nav class="navbar navbar-expand-lg cms-navbar">
 
         <div class="container-fluid">
 
@@ -49,23 +48,26 @@
 
             <button class="navbar-toggler" type="button"
                     data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav">
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
 
-                <ul class="navbar-nav gap-1">
+                <ul class="navbar-nav gap-lg-1">
 
                     <li class="nav-item" sec:authorize="isAuthenticated()">
                         <a class="nav-link px-3 rounded" th:href="@{/dashboard}">
-                            My requests
+                            Dasboard
                         </a>
                     </li>
 
                     <li class="nav-item" sec:authorize="isAuthenticated()">
                         <a class="nav-link px-3 rounded" th:href="@{/requests/create}">
-                            New request
+                            Create request
                         </a>
                     </li>
 
@@ -91,18 +93,18 @@
 
                         <a class="nav-link dropdown-toggle position-relative px-3"
                            href="#"
-                           data-bs-toggle="dropdown">
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
                             🔔
 
                             <span th:if="${unreadNotificationCount != null and unreadNotificationCount > 0}"
                                   class="badge bg-danger position-absolute top-0 start-100 translate-middle"
                                   th:text="${unreadNotificationCount}">
                             </span>
-
                         </a>
 
-                        <ul class="dropdown-menu dropdown-menu-end shadow"
-                            style="min-width: 300px; max-height: 300px; overflow: auto;">
+                        <ul class="dropdown-menu dropdown-menu-end shadow notification-dropdown">
 
                             <li th:if="${notifications != null}"
                                 th:each="n : ${notifications}">
@@ -130,103 +132,5 @@
 
         </div>
     </nav>
-
-    <!-- =========================
-         DARK MODE SUPPORT + ANIMATION
-    ========================= -->
-
-    <style>
-
-        /* TOP BAR */
-        .top-bar {
-            background: #f8f9fa;
-        }
-
-        /* MAIN NAVBAR LIGHT */
-        .main-navbar .navbar {
-            background: linear-gradient(90deg, #00285c, #003b8a);
-        }
-
-        .main-navbar .nav-link,
-        .main-navbar .navbar-brand,
-        .main-navbar span,
-        .main-navbar strong {
-            color: white !important;
-        }
-
-        /* DARK MODE */
-        body.dark-mode .top-bar {
-            background: #1a1a1a !important;
-            border-bottom: 1px solid #333;
-        }
-
-        body.dark-mode .main-navbar .navbar {
-            background: #111 !important;
-        }
-
-        body.dark-mode .nav-link,
-        body.dark-mode .navbar-brand,
-        body.dark-mode span,
-        body.dark-mode strong {
-            color: #fff !important;
-        }
-
-        body.dark-mode .btn-outline-secondary {
-            color: #fff !important;
-            border-color: #666 !important;
-        }
-
-        body.dark-mode .btn-outline-secondary:hover {
-            background: #2a2a2a !important;
-        }
-
-    </style>
-
-    <script>
-    document.addEventListener("DOMContentLoaded", function () {
-
-        /* =========================
-           APPLY DARK MODE GLOBAL
-        ========================= */
-
-        const isDark = localStorage.getItem("darkMode") === "true";
-
-        document.body.classList.toggle("dark-mode", isDark);
-
-        /* =========================
-           TOGGLE TEXT ANIMATION
-        ========================= */
-
-        const text = "Change Management System";
-        const container = document.getElementById("animated-text");
-
-        if (container) {
-            container.innerHTML = "";
-
-            text.split("").forEach((char, index) => {
-
-                const span = document.createElement("span");
-
-                if (char === " ") {
-                    span.innerHTML = "&nbsp;";
-                } else {
-                    span.textContent = char;
-                    span.style.opacity = 0;
-                    span.style.display = "inline-block";
-                    span.style.transform = "translateY(15px)";
-                    span.style.transition = "all 0.25s ease";
-
-                    setTimeout(() => {
-                        span.style.opacity = 1;
-                        span.style.transform = "translateY(0)";
-                    }, index * 40);
-                }
-
-                container.appendChild(span);
-            });
-        }
-
-    });
-    </script>
 
 </nav>
